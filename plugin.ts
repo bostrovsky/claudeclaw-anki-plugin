@@ -74,7 +74,7 @@ const plugin: ClaudeClawPlugin = {
     });
 
     // Commands, callbacks, and the message-router interrupts.
-    await registerAnkiHandlers(ctx.bot);
+    await registerAnkiHandlers(ctx.bot, ctx.isMainProcess);
   },
 };
 

@@ -129,7 +129,7 @@ function popVideoCustomNumberRequest(chatId: string): VideoAnalysisStash | null 
   return entry;
 }
 
-export async function registerAnkiHandlers(bot: Bot): Promise<void> {
+export async function registerAnkiHandlers(bot: Bot, isMainProcess = false): Promise<void> {
   // ── Anki pending-card approval gate (Story 2) ─────────────────────
   //
   // The Telegram inline-keyboard buttons on every pending-card preview
@@ -949,7 +949,11 @@ export async function registerAnkiHandlers(bot: Bot): Promise<void> {
   // CREATE for new offers; we re-check existence before reading because
   // fs.watch reports the .apkg landing too (and the JSON arrives via an
   // atomic tmp+rename, so we explicitly filter for .json suffix).
-  if (ALLOWED_CHAT_ID) {
+  //
+  // Main process only: sub-agents would redundantly watch the same inbox, and
+  // the declaration-collection pass (setup:plugins, isMainProcess=false) would
+  // otherwise spin up a watcher against a bogus "unknown" tenant dir.
+  if (isMainProcess && ALLOWED_CHAT_ID) {
     try {
       const inboxDir = offerInboxDir(currentTenantSlug());
       const pending = listPendingOffers();
