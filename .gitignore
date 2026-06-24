@@ -1,0 +1,5 @@
+# Compiled output — the plugin ships as TypeScript; the consumer's `npm run build` compiles it.
+*.js
+*.js.map
+node_modules/
+.DS_Store
